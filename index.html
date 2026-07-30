@@ -42,8 +42,13 @@
   .topnav{
     position:sticky;top:0;z-index:50;background:var(--dark);color:#fff;
     box-shadow:var(--shadow);
+    padding-top:env(safe-area-inset-top, 0px);
   }
-  .topnav .wrap{display:flex;align-items:center;gap:.7rem;padding-top:.65rem;padding-bottom:.65rem;}
+  .topnav .wrap{
+    display:flex;align-items:center;gap:.7rem;padding-top:.65rem;padding-bottom:.65rem;
+    padding-left:calc(1.4rem + env(safe-area-inset-left, 0px));
+    padding-right:calc(1.4rem + env(safe-area-inset-right, 0px));
+  }
   .topnav .mark{
     width:32px;height:32px;border-radius:50%;flex:none;
     background:linear-gradient(135deg,var(--brand-2),var(--gold));

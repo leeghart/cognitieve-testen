@@ -39,12 +39,20 @@
   img{max-width:100%;display:block;}
 
   /* ---------- Top bar ---------- */
+  /* Safe-area hoogtes: notch / Dynamic Island */
+  :root{
+    --safe-top: env(safe-area-inset-top, 0px);
+    --bar-h: 56px;
+  }
   .topbar{
     position:sticky; top:0; z-index:50;
     background:var(--dark);
     color:#fff;
     display:flex; align-items:center; gap:.75rem;
     padding:.6rem 1rem;
+    padding-top:calc(.6rem + var(--safe-top));
+    padding-left:calc(1rem + env(safe-area-inset-left, 0px));
+    padding-right:calc(1rem + env(safe-area-inset-right, 0px));
     box-shadow:var(--shadow);
   }
   .topbar .brandmark{
@@ -86,9 +94,9 @@
     align-items:start;
   }
   nav.domainnav{
-    position:sticky; top:56px;
+    position:sticky; top:calc(var(--bar-h) + var(--safe-top));
     align-self:start;
-    height:calc(100vh - 56px);
+    height:calc(100vh - var(--bar-h) - var(--safe-top));
     overflow-y:auto;
     padding:1rem .75rem 1rem;
     border-right:1px solid var(--border);
@@ -387,11 +395,32 @@
   .patient-nav:hover:not(:disabled){background:rgba(255,255,255,.24);}
   .patient-progress{font-size:.85rem;color:var(--brand-light);min-width:9ch;text-align:center;}
 
+  /* --- Liggend op een touchscreen: maximale ruimte voor de figuur.
+         Navigatieknoppen vervallen (swipen werkt), alleen een kleine sluitknop blijft. --- */
+  @media (orientation:landscape) and (pointer:coarse){
+    .patient-overlay .patient-controls{display:none;}
+    .patient-overlay .patient-top{
+      position:absolute; top:0; left:0; right:0; z-index:5;
+      padding:calc(.35rem + env(safe-area-inset-top,0px)) .8rem .35rem;
+      background:linear-gradient(to bottom, rgba(14,36,18,.85), rgba(14,36,18,0));
+      pointer-events:none;
+    }
+    .patient-overlay .patient-tag{font-size:.78rem;opacity:.75;}
+    .patient-overlay .patient-exit{
+      pointer-events:auto;
+      padding:.35rem .8rem;font-size:.75rem;opacity:.75;
+    }
+    .patient-overlay .patient-exit:hover{opacity:1;}
+    .patient-stage{padding:.4rem .8rem;}
+    .patient-stage .p-figure{max-height:96vh;}
+    .patient-stage .p-passage{font-size:1.05rem;padding:1.1rem 1.4rem;max-height:92vh;overflow:auto;}
+  }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 980px){
     .app{grid-template-columns:1fr;}
     nav.domainnav{
-      position:sticky; top:53px; height:auto; width:100%;
+      position:sticky; top:calc(var(--bar-h) + var(--safe-top)); height:auto; width:100%;
       flex-direction:row; align-items:center;
       overflow-x:auto; gap:.4rem; padding:.6rem .7rem;
       border-right:none; border-bottom:1px solid var(--border);

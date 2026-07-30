@@ -4,7 +4,7 @@ Digitale versie van het zakboekje **Cognitieve testen** van de werkgroep Cogniti
 Nederlandse Vereniging voor Neurologie — 27 bedside-testen over zes cognitieve domeinen, met de figuren
 direct naast de bijbehorende instructie.
 
-**→ [Open de app](https://JOUW-GEBRUIKERSNAAM.github.io/cognitieve-testen/)**
+**→ [Open de app](https://leeghart.github.io/cognitieve-testen/)**
 
 ---
 
@@ -65,8 +65,10 @@ geen deel uit van het oorspronkelijke zakboekje. Ze zijn gebaseerd op standaard 
 
 ## Colofon
 
-Uitgave: werkgroep Cognitieve neurologie van de Nederlandse Vereniging voor Neurologie, in opdracht van
-dr. Niki Schoonenboom en dr. Harro Seelaar namens de werkgroep.
+**Webversie:** Willem de Haan
+
+**Oorspronkelijk zakboekje** — Uitgave: werkgroep Cognitieve neurologie van de Nederlandse Vereniging voor
+Neurologie, in opdracht van dr. Niki Schoonenboom en dr. Harro Seelaar namens de werkgroep.
 Inhoudelijke ondersteuning: dr. Willem de Haan, drs. Bertjan Kerklaan en dr. Gerwin Roks.
 Vormgeving: Harrie Boogaard. Redactie/drukwerkbegeleiding: Tineke Boogaard. Druk: Rozijn Repro, Didam.
 
