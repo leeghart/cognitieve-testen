@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cognitieve Testen — Zakboekje voor neurocognitief onderzoek</title>
+<meta name="description" content="Digitale versie van het zakboekje Cognitieve testen van de werkgroep Cognitieve Neurologie (NVN). 27 bedside-testen over 6 cognitieve domeinen, met figuren, uitleg over betrokken hersengebieden en een patiëntmodus voor iPad.">
+<meta name="theme-color" content="#153e1c">
+<meta property="og:title" content="Cognitieve Testen — Zakboekje voor neurocognitief onderzoek">
+<meta property="og:description" content="27 bedside-testen over 6 cognitieve domeinen, met figuren, neuroanatomische uitleg en een patiëntmodus voor iPad.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/shot-app.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23153e1c'/><text y='68' x='50' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='bold' fill='%23c8db94'>CN</text></svg>">
+<style>
+  :root{
+    --dark:#153e1c;
+    --brand:#1f7a2e;
+    --brand-2:#20802c;
+    --brand-light:#c8db94;
+    --brand-pale:#eef3d9;
+    --gold:#9e9e17;
+    --gold-light:#d7cf6a;
+    --cream:#f8faf1;
+    --ink:#1c2b18;
+    --muted:#5b6b52;
+    --border:#e0e6cf;
+    --shadow:0 2px 10px rgba(20,50,20,.08), 0 1px 2px rgba(20,50,20,.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:var(--brand-2);}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 1.4rem;}
+
+  /* ---- Nav ---- */
+  .topnav{
+    position:sticky;top:0;z-index:50;background:var(--dark);color:#fff;
+    box-shadow:var(--shadow);
+  }
+  .topnav .wrap{display:flex;align-items:center;gap:.7rem;padding-top:.65rem;padding-bottom:.65rem;}
+  .topnav .mark{
+    width:32px;height:32px;border-radius:50%;flex:none;
+    background:linear-gradient(135deg,var(--brand-2),var(--gold));
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;
+  }
+  .topnav .brand{font-weight:700;font-size:.98rem;}
+  .topnav .org{margin-left:auto;font-size:.82rem;color:var(--brand-light);}
+  .topnav .cta{
+    margin-left:1rem;background:var(--gold);color:var(--dark);text-decoration:none;
+    padding:.4rem .95rem;border-radius:999px;font-size:.82rem;font-weight:700;white-space:nowrap;
+  }
+  .topnav .cta:hover{background:var(--gold-light);}
+
+  /* ---- Hero ---- */
+  .hero{
+    background:
+      radial-gradient(1200px 500px at 15% -10%, rgba(200,219,148,.25), transparent 60%),
+      linear-gradient(135deg,var(--brand-2) 0%, var(--brand) 55%, #2f8f3c 100%);
+    color:#fff; padding:3.6rem 0 3.2rem;
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;}
+  .hero .eyebrow{
+    display:inline-block;background:rgba(255,255,255,.15);color:var(--brand-light);
+    padding:.28rem .8rem;border-radius:999px;font-size:.74rem;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;
+  }
+  .hero h1{font-size:2.9rem;line-height:1.1;margin:0 0 .8rem;letter-spacing:-.5px;}
+  .hero .lede{font-size:1.08rem;color:rgba(255,255,255,.94);margin:0 0 1.6rem;max-width:54ch;}
+  .btnrow{display:flex;gap:.8rem;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;
+    padding:.8rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--gold);color:var(--dark);box-shadow:0 6px 18px rgba(0,0,0,.22);}
+  .btn-primary:hover{background:var(--gold-light);}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);}
+  .btn-ghost:hover{background:rgba(255,255,255,.24);}
+  .hero-visual{
+    border-radius:18px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.28);
+    background:var(--brand-light);
+  }
+  .hero-stats{
+    display:flex;gap:2rem;margin-top:1.8rem;padding-top:1.4rem;
+    border-top:1px solid rgba(255,255,255,.2);
+  }
+  .hero-stats div span{display:block;}
+  .hero-stats .n{font-size:1.5rem;font-weight:800;color:var(--gold-light);line-height:1.1;}
+  .hero-stats .l{font-size:.78rem;color:rgba(255,255,255,.85);}
+
+  /* ---- Sections ---- */
+  section{padding:3.4rem 0;}
+  .section-head{text-align:center;max-width:62ch;margin:0 auto 2.2rem;}
+  .section-head h2{font-size:1.9rem;margin:0 0 .5rem;color:var(--dark);letter-spacing:-.3px;}
+  .section-head p{margin:0;color:var(--muted);font-size:1rem;}
+
+  .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;}
+  .feature{
+    background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.4rem;
+    box-shadow:var(--shadow);transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .feature:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,50,20,.13);}
+  .feature .ico{
+    width:42px;height:42px;border-radius:12px;background:var(--brand-pale);color:var(--brand-2);
+    display:flex;align-items:center;justify-content:center;margin-bottom:.9rem;
+  }
+  .feature h3{margin:0 0 .35rem;font-size:1.05rem;color:var(--dark);}
+  .feature p{margin:0;font-size:.9rem;color:var(--muted);}
+
+  /* ---- Domains ---- */
+  .domains{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .domain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;}
+  .dcard{
+    display:flex;gap:.8rem;align-items:flex-start;
+    background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;
+    text-decoration:none;color:var(--ink);transition:background .15s ease;
+  }
+  .dcard:hover{background:var(--brand-pale);}
+  .dcard .badge{
+    width:32px;height:32px;border-radius:50%;background:var(--brand-2);color:#fff;flex:none;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;
+  }
+  .dcard h4{margin:.1rem 0 .15rem;font-size:.95rem;}
+  .dcard span{font-size:.76rem;color:var(--muted);}
+
+  /* ---- Screenshots ---- */
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;}
+  .shot figure{margin:0;}
+  .shot img{
+    border-radius:14px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(20,50,20,.14);
+  }
+  .shot figcaption{
+    margin-top:.7rem;font-size:.85rem;color:var(--muted);text-align:center;
+  }
+  .shot figcaption strong{color:var(--ink);display:block;font-size:.92rem;margin-bottom:.1rem;}
+
+  /* ---- Callout ---- */
+  .callout{
+    background:var(--brand-pale);border-left:4px solid var(--gold);border-radius:0 14px 14px 0;
+    padding:1.2rem 1.4rem;font-size:.92rem;color:var(--ink);
+  }
+  .callout strong{color:var(--dark);}
+
+  /* ---- CTA band ---- */
+  .ctaband{
+    background:linear-gradient(135deg,var(--dark),var(--brand));color:#fff;text-align:center;
+    padding:3rem 0;
+  }
+  .ctaband h2{font-size:1.8rem;margin:0 0 .6rem;}
+  .ctaband p{margin:0 0 1.5rem;color:rgba(255,255,255,.9);}
+
+  /* ---- Footer ---- */
+  footer{background:var(--dark);color:rgba(255,255,255,.75);padding:2.2rem 0;font-size:.84rem;}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:1.6rem;}
+  footer h5{color:#fff;margin:0 0 .5rem;font-size:.9rem;}
+  footer a{color:var(--brand-light);}
+  footer .fine{
+    grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:1rem;margin-top:.4rem;
+    font-size:.76rem;color:rgba(255,255,255,.55);
+  }
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-visual{order:-1;max-width:340px;margin:0 auto;}
+    .hero h1{font-size:2.2rem;}
+    .topnav .org{display:none;}
+    footer .wrap{grid-template-columns:1fr;}
+  }
+  @media (max-width:520px){
+    .hero{padding:2.4rem 0 2.2rem;}
+    .hero h1{font-size:1.85rem;}
+    .hero-stats{gap:1.2rem;}
+    .btn{width:100%;justify-content:center;}
+    .topnav .brand{font-size:.88rem;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <div class="mark">CN</div>
+    <div class="brand">Cognitieve Testen</div>
+    <div class="org">Nederlandse Vereniging voor Neurologie</div>
+    <a class="cta" href="app.html">Start de app →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Werkgroep Cognitieve Neurologie</span>
+      <h1>Cognitieve testen aan het bed</h1>
+      <p class="lede">
+        De digitale versie van het zakboekje <em>Cognitieve testen</em>: 27 eenvoudige bedside-testen
+        verdeeld over zes cognitieve domeinen. Elke test staat naast zijn eigen figuur, met beknopte
+        uitleg over de afname en de betrokken hersengebieden — en een patiëntmodus om de figuren
+        op een tablet te tonen.
+      </p>
+      <div class="btnrow">
+        <a class="btn btn-primary" href="app.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Start de app
+        </a>
+        <a class="btn btn-ghost" href="#functies">Wat zit erin?</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="n">27</span><span class="l">testen</span></div>
+        <div><span class="n">6</span><span class="l">domeinen</span></div>
+        <div><span class="n">13</span><span class="l">figuren</span></div>
+        <div><span class="n">0</span><span class="l">installatie</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="assets/hero.jpg" alt="Illustratie uit het zakboekje Cognitieve testen">
+    </div>
+  </div>
+</header>
+
+<section id="functies">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Gemaakt voor de spreekkamer</h2>
+      <p>Alles wat in het papieren boekje stond, maar dan doorzoekbaar per domein, met de figuren direct naast de instructie.</p>
+    </div>
+    <div class="feature-grid">
+
+      <div class="feature">
+        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>Figuur naast de test</h3>
+        <p>Geen bladeren meer tussen instructie en plaat. Elke test toont zijn eigen figuur ernaast, op mobiel eronder.</p>
+      </div>
+
+      <div class="feature">
+        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2.5"/><line x1="10" y1="19" x2="14" y2="19"/></svg></div>
+        <h3>Patiëntmodus</h3>
+        <p>Eén tik en de figuren vullen het scherm — zonder instructies of antwoorden. Veeg door de reeks op iPhone of iPad.</p>
+      </div>
+
+      <div class="feature">
+        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4a4 4 0 0 0-4 4 3 3 0 0 0-1 5.8V17a3 3 0 0 0 5 2.2A3 3 0 0 0 17 17v-3.2A3 3 0 0 0 16 8a4 4 0 0 0-4-4z"/><line x1="12" y1="4" x2="12" y2="20"/></svg></div>
+        <h3>Uitleg per test</h3>
+        <p>Bij elke test een knop met beknopte achtergrond: hoe je hem afneemt, welke hersengebieden en circuits erbij betrokken zijn, en waar je op moet letten.</p>
+      </div>
+
+      <div class="feature">
+        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg></div>
+        <h3>Antwoorden verborgen</h3>
+        <p>Bij de geheugentaken blijft de figuur verborgen tot je hem ter controle toont. De namen bij de gezichten staan pas in beeld als je erom vraagt.</p>
+      </div>
+
+      <div class="feature">
+        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6.2"/><path d="M16 3h5v5"/><path d="M10 14 21 3"/></svg></div>
+        <h3>Werkt overal, offline</h3>
+        <p>Eén HTML-bestand met alles erin. Geen installatie, geen account, geen internetverbinding nodig na het laden.</p>
+      </div>
+
+      <div class="feature">
+        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><path d="M8 20V9"/></svg></div>
+        <h3>Zet 'm op je beginscherm</h3>
+        <p>Op iPhone of iPad via <em>Deel → Zet op beginscherm</em>: opent schermvullend als een gewone app.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="domains">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Zes cognitieve domeinen</h2>
+      <p>De indeling van het oorspronkelijke zakboekje, van aandacht tot waarnemen.</p>
+    </div>
+    <div class="domain-grid">
+      <a class="dcard" href="app.html#A"><div class="badge">A</div><div><h4>Aandacht</h4><span>1 test</span></div></a>
+      <a class="dcard" href="app.html#B"><div class="badge">B</div><div><h4>Spraak en taal</h4><span>7 testen</span></div></a>
+      <a class="dcard" href="app.html#C"><div class="badge">C</div><div><h4>Executieve en frontale functies</h4><span>6 testen</span></div></a>
+      <a class="dcard" href="app.html#D"><div class="badge">D</div><div><h4>Geheugen</h4><span>2 testen</span></div></a>
+      <a class="dcard" href="app.html#E"><div class="badge">E</div><div><h4>Rekenen, praxis en ruimtelijke vaardigheden</h4><span>8 testen</span></div></a>
+      <a class="dcard" href="app.html#F"><div class="badge">F</div><div><h4>Vaardigheden in waarnemen</h4><span>3 testen</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Zo ziet het eruit</h2>
+    </div>
+    <div class="shots">
+      <div class="shot"><figure>
+        <img src="assets/shot-app.jpg" alt="Domein Spraak en taal met figuren naast de testen" loading="lazy">
+        <figcaption><strong>Testen naast figuren</strong>Instructie links, de bijbehorende plaat rechts.</figcaption>
+      </figure></div>
+      <div class="shot"><figure>
+        <img src="assets/shot-patient.jpg" alt="Patiëntmodus schermvullend" loading="lazy">
+        <figcaption><strong>Patiëntmodus</strong>Schermvullend, zonder afleiding, om te tonen.</figcaption>
+      </figure></div>
+      <div class="shot"><figure>
+        <img src="assets/shot-uitleg.jpg" alt="Uitleg pop-up met afname en hersengebieden" loading="lazy">
+        <figcaption><strong>Uitleg per test</strong>Afname, betrokken hersengebieden en aandachtspunten.</figcaption>
+      </figure></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="callout">
+      <strong>Let op.</strong> Deze testen zijn niet gevalideerd en vervangen geen neuropsychologisch onderzoek.
+      Ze zijn bedoeld als aanvulling op bestaande screeningsinstrumenten zoals MMSE, MoCA en FAB, en kunnen
+      helpen bij het stellen van de indicatie voor een NPO. De achtergrondteksten bij <em>Uitleg</em> zijn
+      toegevoegd aan de digitale versie en maken geen deel uit van het oorspronkelijke zakboekje.
+    </div>
+  </div>
+</section>
+
+<div class="ctaband">
+  <div class="wrap">
+    <h2>Direct aan de slag</h2>
+    <p>Geen installatie, geen account. Opent in elke browser.</p>
+    <a class="btn btn-primary" href="app.html">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Start de app
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h5>Over deze uitgave</h5>
+      <p style="margin:0;">
+        Digitale bewerking van het zakboekje <em>Cognitieve testen</em> van de werkgroep Cognitieve
+        Neurologie van de Nederlandse Vereniging voor Neurologie, in opdracht van dr. Niki Schoonenboom
+        en dr. Harro Seelaar namens de werkgroep.
+      </p>
+    </div>
+    <div>
+      <h5>Colofon</h5>
+      <p style="margin:0;">
+        Inhoudelijke ondersteuning: dr. Willem de Haan, drs. Bertjan Kerklaan en dr. Gerwin Roks.<br>
+        Vormgeving: Harrie Boogaard. Redactie: Tineke Boogaard.
+      </p>
+    </div>
+    <div class="fine">
+      De figuren en teksten zijn afkomstig uit het oorspronkelijke zakboekje en blijven eigendom van de
+      rechthebbenden. Deze webversie is bedoeld voor gebruik door zorgprofessionals.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
